@@ -1,0 +1,24 @@
+name: Save NexusRivals bundle
+on:
+  push:
+    paths:
+      - '.github/workflows/save-bundle.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        run: |
+          curl -fsSL --retry 5 --retry-delay 3 -o NexusRivals.lua "https://tmpfiles.org/dl/w6AwBvD68S42/nexusrivals.lua"
+          echo "525244ce4d6deb7bced1f609015531e72d160231c73f1877bc43fae35d55e7b4  NexusRivals.lua" | sha256sum -c -
+      - name: Commit bundle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add NexusRivals.lua
+          git commit -m "Add NexusRivals.lua (Nexus UI + Rivals engine)"
+          git push
